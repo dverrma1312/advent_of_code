@@ -3,16 +3,25 @@ with open("data.txt", "r") as file:
     
 def get_data(data):
     result = 0
-    n =len(data)
+    n = len(data)
     m = len(data[0])
+    new_data = set()
     for i in range(n):
         for j in range(m):
             if data[i][j] == "#":
-                for k in range(j+1, m):
-                    if i+(k-j) >= n:
-                        break
-                    if data[i][k] == "#" and data[i + (k-j)][k] == "#" and data[i + (k-j)][j] == "#":
-                        result += 1
+                new_data.add((i, j))
+    while new_data:
+        a, b = new_data.pop()
+        for i,j in new_data:
+            dx = i - a  
+            dy = j - b
+            first = (a - dy, b + dx)
+            second = (i - dy, j + dx)
+            if first in new_data and second in new_data:
+                result += 1
     return result
-    
+
 print(get_data(data))
+    
+                
+
